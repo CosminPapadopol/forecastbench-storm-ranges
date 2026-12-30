@@ -1,0 +1,42 @@
+{
+  "people": 21,
+  "answers": 57,
+  "by_range": {
+    "0 to 15": {
+      "n": 13,
+      "sum_points": 109,
+      "complete_sum_points": 81
+    },
+    "16 to 20": {
+      "n": 15,
+      "sum_points": 419,
+      "complete_sum_points": 290
+    },
+    "21 to 25": {
+      "n": 14,
+      "sum_points": 603,
+      "complete_sum_points": 441
+    },
+    "26 or more": {
+      "n": 15,
+      "sum_points": 304,
+      "complete_sum_points": 205
+    }
+  },
+  "sum_of_means_percent": 99.656044,
+  "complete_totals_percent": [
+    85,
+    86,
+    99,
+    99,
+    100,
+    100,
+    100,
+    100,
+    107,
+    141
+  ],
+  "mean_complete_percent": 101.7,
+  "exactly_100": 4,
+  "within_two_points": 6
+}
