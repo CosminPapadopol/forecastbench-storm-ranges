@@ -1,46 +1,39 @@
 # Do the four forecasts add up?
 
-How many named storms would there be in the 2024 Atlantic hurricane season? ForecastBench asked about four possible ranges. Together they covered every possible answer, so a single forecast spread over all four should add up to 100%.
+Cosmin Papadopol · Constanța, Romania
 
-I averaged the superforecasters’ probabilities for each range and added the four means. The result was **99.66%**. I then checked who had answered which questions.
+## ForecastBench, 21 July 2024
+
+Forecasting Research Institute, [ForecastBench](https://github.com/forecastingresearch/forecastbench-datasets). The four Polymarket questions on the 2024 Atlantic hurricane season. Survey probabilities converted to percentages and aggregated. Data, results and graph [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+| Question as asked | Replies | Mean of all replies | Mean for the same ten people |
+|:---|---:|---:|---:|
+| “Will there be less than 16 named storms during Atlantic Hurricane Season?” | 13 | 8.38% | 8.10% |
+| “Will there be between 16 and 20 named storms during Atlantic Hurricane Season?” | 15 | 27.93% | 29.00% |
+| “Will there be between 21 and 25 named storms during Atlantic Hurricane Season?” | 14 | 43.07% | 44.10% |
+| “Will there be more than 25 named storms during Atlantic Hurricane Season?” | 15 | 20.27% | 20.50% |
+| **Sum of unrounded means** | | **99.66%** | **101.70%** |
+
+Of 21 superforecasters I get 10 complete sets of answers, 4 of which add up to 100% (6 if I allow for rounding to the nearest percentage point). The time of each reply isn’t given.
 
 ![Ten individual totals of 85%, 86%, 99%, 99%, 100%, 100%, 100%, 100%, 107% and 141%.](totals.svg)
 
-## Who answered all four?
-
-Of the 21 people who answered at least one of these questions, ten answered all four. **Four of those ten** gave estimates that added up to exactly 100%. Two more came to 99%.
-
-| Named storms | Answers | Mean of all answers | Mean for the same ten people |
-|:---|---:|---:|---:|
-| 0 to 15 | 13 | 8.38% | 8.10% |
-| 16 to 20 | 15 | 27.93% | 29.00% |
-| 21 to 25 | 14 | 43.07% | 44.10% |
-| 26 or more | 15 | 20.27% | 20.50% |
-| **Sum of unrounded means** | | **99.66%** | **101.70%** |
-
-The first column of means mixes different groups. When I kept the same ten people in each row, the four means added up to 101.70%. That also happens to be the average of the ten totals in the chart. Even with the same people, estimates above and below 100% can cancel out.
-
-## How much could rounding explain?
-
-All 57 answers use whole percentage points. Rounding four numbers to the nearest point can shift their total by at most two points. Six of the ten totals fall within that margin. Four fall outside it.
-
-This check treats the answers as if each person gave all four estimates at once. The archive doesn’t establish that. A person could have seen new information between answers. The figures alone can’t tell us why the totals differ or who made the most accurate forecast.
-
 ## Check the numbers
 
-Download the files and run these commands from the project directory with Python 3.10 or later. No extra packages are needed.
+[Calculation](storm_ranges.py) · [Figures by interval](results.json) · Python 3.10 or later
 
 ```sh
 python -m unittest -v
 python storm_ranges.py
 ```
 
-The tests run offline. The second command reads about 5 MB from the public archive, checks the file hashes and compares the new calculation with [results.json](results.json). It prints the results if they match. To work offline with downloaded copies, save the two source files as `questions.json` and `forecasts.json` in a folder named `source` and run `python storm_ranges.py --source-dir source`.
+For an offline check, save the raw files as [questions.json](https://github.com/forecastingresearch/forecastbench-datasets/blob/35ccb75f37aad11847a876d48957a2a5284e3a74/datasets/question_sets/2024-07-21-human.json) and [forecasts.json](https://github.com/forecastingresearch/forecastbench-datasets/blob/35ccb75f37aad11847a876d48957a2a5284e3a74/datasets/forecast_sets/2024-07-21/2024-07-21.ForecastBench.human_super_individual.json) in `source/`.
 
-[The calculation](storm_ranges.py) matches the four questions by ID and groups answers by respondent. Missing answers stay missing. The saved results contain counts, sums and the sorted totals. Run `python plot.py` to redraw the chart from those totals.
+```sh
+python storm_ranges.py --source-dir source
+python plot.py
+```
 
-## Data
+## Reference
 
-Forecasting Research Institute, [ForecastBench](https://github.com/forecastingresearch/forecastbench-datasets), 21 July 2024. [Questions](https://github.com/forecastingresearch/forecastbench-datasets/blob/35ccb75f37aad11847a876d48957a2a5284e3a74/datasets/question_sets/2024-07-21-human.json) · [Superforecaster responses](https://github.com/forecastingresearch/forecastbench-datasets/blob/35ccb75f37aad11847a876d48957a2a5284e3a74/datasets/forecast_sets/2024-07-21/2024-07-21.ForecastBench.human_super_individual.json)
-
-I selected the four Polymarket-sourced storm questions, converted survey probabilities to percentages and aggregated them. The original data, adapted results and chart are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Ezra Karger, Houtan Bastani, Chen Yueh-Han, Zachary Jacobs, Danny Halawi, Fred Zhang and Philip E. Tetlock (2025). [ForecastBench: A Dynamic Benchmark of AI Forecasting Capabilities](https://iclr.cc/virtual/2025/poster/28507). ICLR 2025.
