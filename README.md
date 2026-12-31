@@ -18,6 +18,13 @@ Of 21 superforecasters I get 10 complete sets of answers, 4 of which add up to 1
 
 ![Ten individual totals of 85%, 86%, 99%, 99%, 100%, 100%, 100%, 100%, 107% and 141%.](totals.svg)
 
+**29 December 2026** · 22 questions in my original comparison, 4 on the number of named storms in the Atlantic.
+
+| No. of questions answered | 1 | 2 | 3 | 4 | Total |
+|:---|---:|---:|---:|---:|---:|
+| Superforecasters | 7 | 2 | 2 | 10 | 21 |
+| Replies | 7 | 4 | 6 | 40 | 57 |
+
 ## Check the numbers
 
 [Calculation](storm_ranges.py) · [Figures by interval](results.json) · Python 3.10 or later
